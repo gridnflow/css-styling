@@ -1,12 +1,21 @@
-# React + Vite
+# css-styling
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small React login form used to practice different ways of styling React components.
 
-Currently, two official plugins are available:
+## Why this idea
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+I wanted to compare React styling approaches side by side on the same small UI — Tailwind utility classes, CSS Modules, and conditional inline/class styling for validation states — instead of committing to one approach without having tried the others.
 
-## Expanding the ESLint configuration
+## How it works
 
-If you are developing a production application, we recommend using TypeScript and enable type-aware lint rules. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Stack**: React, Vite, Tailwind CSS, CSS Modules.
+- **`Header`**: styled with Tailwind utility classes, with `Header.module.css` present alongside it as a CSS Modules comparison.
+- **`AuthInputs`**: an email/password login form with local state for both fields and a `submitted` flag. On submit, it validates the email (must include `@`) and password (minimum length) and flags invalid fields — `Input` and `Label` apply a conditional class (and, commented out, conditional inline style) to show the invalid state.
+- **`Button`** / **`Input`** / **`Label`**: small reusable presentational components.
+
+## Running it
+
+```bash
+npm install
+npm run dev
+```
